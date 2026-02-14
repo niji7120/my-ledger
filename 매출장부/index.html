@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내 손안의 장부</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <h1>💰 대박 사장님 매출장부</h1>
+        
+        <nav>
+            <button onclick="showSection('input')">입력</button>
+            <button onclick="showSection('list')">목록</button>
+            <button onclick="showSection('stats')">집계</button>
+            <button onclick="showSection('settings')">설정</button>
+        </nav>
+
+        <hr>
+
+        <section id="input-section">
+            <h3>매출 입력</h3>
+            <input type="text" id="item-name" placeholder="품목 이름">
+            <select id="pay-type" onchange="toggleFxInput()">
+                <option value="cash">현금</option>
+                <option value="card">카드 (15% 차감)</option>
+                <option value="fx">외환 (환율 계산)</option>
+            </select>
+            <div id="fx-inputs" style="display:none;">
+                <input type="number" id="fx-amount" placeholder="외화 금액">
+                <input type="number" id="fx-rate" placeholder="오늘의 환율">
+            </div>
+            <input type="number" id="price" placeholder="판매가 (원화)">
+            <input type="number" id="cost" placeholder="원가">
+            <button class="save-btn" onclick="saveSales()">저장하기</button>
+        </section>
+
+        <section id="settings-section" style="display:none;">
+            <h3>고정 지출 관리</h3>
+            <div id="expense-list"></div>
+            <hr>
+            <input type="text" id="new-exp-name" placeholder="항목 (예: 월세)">
+            <input type="number" id="new-exp-price" placeholder="금액">
+            <button onclick="addExpense()">지출 항목 추가</button>
+        </section>
+
+        <section id="list-section" style="display:none;"></section>
+        <section id="stats-section" style="display:none;"></section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
